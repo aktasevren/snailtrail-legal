@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snail Trail — Gizlilik Politikası</title>
+<style>
+  :root {
+    --green: #16A34A;
+    --green-soft: #DCFCE7;
+    --ink: #0F172A;
+    --muted: #475569;
+    --line: #E2E8F0;
+    --bg: #FAFAF9;
+    --card: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --green: #4ADE80;
+      --green-soft: #15321F;
+      --ink: #F1F5F9;
+      --muted: #94A3B8;
+      --line: #1E293B;
+      --bg: #0A0B0E;
+      --card: #1C1F25;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 80px; }
+  header {
+    display: flex; align-items: center; gap: 14px;
+    padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 28px;
+  }
+  .logo {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--green-soft); display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+  h1 { font-size: 26px; margin: 0; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  h2 {
+    font-size: 18px; margin: 36px 0 8px;
+    padding-left: 10px; border-left: 3px solid var(--green);
+  }
+  p, li { font-size: 15px; color: var(--ink); }
+  .muted { color: var(--muted); font-size: 14px; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  code { background: var(--green-soft); color: var(--green); padding: 1px 6px; border-radius: 4px; font-size: 13px; }
+  .meta { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; font-size: 14px; color: var(--muted); }
+  a { color: var(--green); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">🐌</div>
+    <div>
+      <h1>Snail Trail · Gizlilik Politikası</h1>
+      <div class="sub">Yürürlük tarihi: 5 Temmuz 2026 · Uygulama sürümü: 1.8.0</div>
+    </div>
+  </header>
+
+  <p class="meta">
+    Bu politika, <strong>Snail Trail</strong> (com.kediware.snailtrail) Android uygulaması
+    tarafından toplanan kişisel verileri, bu verilerin nasıl kullanıldığını ve haklarınızı
+    açıklar. Uygulamayı geliştiren <strong>Kediware (Evren Aktaş)</strong>'tır. Uygulamayı
+    kullanarak burada açıklanan uygulamaları kabul etmiş olursunuz.
+  </p>
+
+  <h2>1. Topladığımız Veriler</h2>
+  <ul>
+    <li><strong>Hesap bilgileri</strong> — e-posta adresiniz ve görünen adınız. Hesap oluşturduğunuzda Firebase Authentication ile saklanır. Profilinizde fotoğraf yerine seçtiğiniz bir <strong>emoji rumuz (avatar)</strong> gösterilir; sunucuya dosya yüklenmez.</li>
+    <li><strong>Konum verisi</strong> — hassas (GPS) konumunuz yalnızca iki durumda alınır: (a) bir yürüyüş kaydını <em>siz başlattığınızda</em> ve kayıt süresince, izinizi çizmek ve mesafe/süre/yükseklik/hız hesaplamak için; (b) bir <strong>grup içinde "canlı yürüyüş"</strong> başlattığınızda, o sırada aynı yürüyüşe katılan grup üyelerinin sizi haritada görebilmesi için anlık konumunuz o gruba özel olarak paylaşılır. Kayıt/canlı yürüyüş dışında konumunuz alınmaz. Bu işlemler aktifken bildirim çubuğunda her zaman bir bildirim görünür.</li>
+    <li><strong>Yürüyüş kayıtları</strong> — rota noktaları, işaret (waypoint) noktaları, mesafe, süre, hız, yükseklik, başlık, not, zorluk, puanlama ve oluşturma zamanı. Firestore'da hesabınız altında saklanır; keşfet (discover) bölümünde paylaşmayı tercih ettiğiniz rotalar diğer kullanıcılara görünür olabilir.</li>
+    <li><strong>Grup, gezi (trip) ve harcama bilgileri</strong> — oluşturduğunuz/katıldığınız grupların adı, üyeleri, davet kodu; çok günlü gezi (trip) planları, güne atanan rotalar ve katılımcı listesi; grup içi harcamalar ve kime ne kadar borç/alacak olduğunuz. Bu bilgiler yalnızca ilgili grubun/gezinin üyeleriyle paylaşılır.</li>
+    <li><strong>Hazırlık listeleri</strong> — bir gezi için oluşturduğunuz kontrol/hazırlık listesi maddeleri ve tamamlanma durumları, gezinin katılımcılarıyla paylaşılır.</li>
+    <li><strong>Kullanım ve çökme verileri</strong> — Firebase Analytics anonim kullanım olaylarını (ör. "kayıt başlatıldı"), Crashlytics çökme yığın izlerini, Remote Config ise uygulama tarafında hangi özelliklerin açık/kapalı olduğuna dair yapılandırma bilgisini alışverişini sağlar. Bu veriler sizi kişisel olarak tanımlamak için kullanılmaz.</li>
+  </ul>
+
+  <h2>2. Verileri Nasıl Kullanırız</h2>
+  <ul>
+    <li>Yürüyüş kayıtlarınızı oluşturmak, görüntülemek ve analiz etmek.</li>
+    <li>Hesabınızı yönetmek, oturum açmanızı sağlamak.</li>
+    <li>Grup üyeliğini, çok günlü gezi (trip) planlamasını, rota atamalarını ve grup içi harcama paylaşımını sağlamak.</li>
+    <li>Canlı grup yürüyüşü sırasında üyelerin birbirini haritada görebilmesini sağlamak.</li>
+    <li>Yürüyüşünüze ait hava durumu özetini göstermek.</li>
+    <li>Uygulama hatalarını teşhis etmek, performansı iyileştirmek ve hangi özelliklerin sunulacağını uzaktan yapılandırmak.</li>
+  </ul>
+  <p>Verilerinizi pazarlama amacıyla satmayız veya üçüncü taraflara reklam için aktarmayız.</p>
+
+  <h2>3. Üçüncü Taraf Hizmetler</h2>
+  <ul>
+    <li><strong>Google Firebase</strong> (Authentication, Firestore, Storage, Analytics, Crashlytics, Remote Config) — hesap doğrulama, verilerinizin saklanması, çökme/analitik takibi ve uzaktan yapılandırma için kullanılır. Detay: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.</li>
+    <li><strong>Google Play Billing</strong> — Pro aboneliğin satın alınması, yenilenmesi ve iptali Google Play altyapısı üzerinden gerçekleşir. Ödeme yöntemi bilgileriniz (kart, banka vb.) bizim sunucularımıza ulaşmaz; doğrudan Google tarafından işlenir. Detay: <a href="https://play.google.com/intl/tr_tr/about/play-terms/">Google Play Hizmet Şartları</a>.</li>
+    <li><strong>Open-Meteo</strong> — yürüyüş sırasında bulunduğunuz konumun (yalnızca enlem/boylam) hava durumunu sorgulamak için. Hesap bilginiz veya kimliğiniz gönderilmez. <a href="https://open-meteo.com/en/terms">open-meteo.com/en/terms</a>.</li>
+    <li><strong>OpenStreetMap</strong> — harita parçaları (tiles) buradan yüklenir; standart HTTP isteğinden başka kişisel veri paylaşılmaz. <a href="https://www.openstreetmap.org/copyright">openstreetmap.org/copyright</a>.</li>
+  </ul>
+
+  <h2>4. İzinler</h2>
+  <ul>
+    <li><strong>Konum (Hassas)</strong> — yürüyüş kaydı ve canlı grup yürüyüşü sırasında izinizi/konumunuzu takip etmek için.</li>
+    <li><strong>Arka planda konum / "Çalışırken konum" (foreground service)</strong> — telefon kilitliyken bile kaydı veya canlı grup yürüyüşünü sürdürmek için. Bu işlemler aktifken bildirim her zaman görünür.</li>
+    <li><strong>Bildirim</strong> — kayıt/canlı yürüyüş bildirimi, grup ve gezi uyarıları için.</li>
+  </ul>
+
+  <h2>5. Veri Saklama ve Silme</h2>
+  <ul>
+    <li>Verileriniz, siz silene kadar Firestore'da/Firebase altyapısında saklanır.</li>
+    <li>Uygulama içinden <em>Profil → Ayarlar → Hesabı Sil</em> ile hesabınızı kalıcı olarak silebilirsiniz; bu işlemle hesabınız, yürüyüş kayıtlarınız, profil bilgileriniz ve size ait grup/gezi verileriniz silinir.</li>
+    <li>Ortak grup/gezi/harcama kayıtları, grubun diğer üyelerince kullanılmaya devam edebileceğinden, siz gruptan/geziden ayrıldığınızda veya hesabınızı sildiğinizde katkılarınız (ör. eklediğiniz harcama kaydı) grup geçmişinde kalabilir; kişisel hesap verileriniz yine de silinir.</li>
+    <li>Çökme raporları ve anonim analitik verileri Firebase'in kendi saklama politikalarına tabidir.</li>
+  </ul>
+
+  <h2>6. Haklarınız</h2>
+  <p>KVKK ve GDPR çerçevesinde, sizinle ilgili kişisel verilere erişme, düzeltme, silme ve taşınabilirlik talep etme hakkınız vardır. Talepleriniz için aşağıdaki iletişim adresinden bize ulaşabilirsiniz.</p>
+
+  <h2>7. Çocukların Gizliliği</h2>
+  <p>Snail Trail, 13 yaş altı kullanıcılar için tasarlanmamıştır. 13 yaş altı bir kullanıcıya ait veri toplandığını fark edersek bu veriyi silmek için gerekli adımları atarız.</p>
+
+  <h2>8. Güvenlik</h2>
+  <p>Tüm veri iletimi HTTPS üzerinden şifreli yapılır. Verileriniz Google Firebase'in sunucularında güvenlik kuralları çerçevesinde saklanır; grup/gezi verilerine yalnızca o grubun/gezinin üyeleri erişebilir. Mutlak güvenlik garanti edilemese de endüstri standartlarına uygun önlemler uygulanır.</p>
+
+  <h2>9. Pro Aboneliği ve Satın Alımlar</h2>
+  <p>
+    Snail Trail Pro, uygulamanın bazı özelliklerini (ör. gelişmiş rota/istatistik görünümleri, ek grup/gezi özellikleri) açan, <strong>yıllık ~₺99</strong> bedelli ücretli bir abonelik hizmetidir. Tüm satın
+    alma işlemleri <strong>Google Play Billing</strong> üzerinden gerçekleşir.
+  </p>
+  <ul>
+    <li><strong>Ödeme bilgileri</strong> — kart numarası, banka ya da başka herhangi bir ödeme yöntemi bilgisi bizim tarafımızdan toplanmaz ve saklanmaz. Bu bilgiler doğrudan Google Play tarafından işlenir.</li>
+    <li><strong>Bizim eriştiğimiz tek bilgi</strong> — aboneliğin aktif olup olmadığıdır. Uygulama açılışta Google Play'e "bu kullanıcının aktif Pro aboneliği var mı?" diye sorar; yanıtı yalnızca kullanıcı arayüzünde Pro özelliklerini açmak için kullanır.</li>
+    <li><strong>Otomatik yenileme</strong> — abonelik dönem sonunda (yıllık plan, 12 ay sonra) Google hesabınızdaki ödeme yöntemiyle otomatik yenilenir. Yenilenmeden önce iptal etmediğiniz sürece dönem ücreti tahsil edilir.</li>
+    <li><strong>İptal</strong> — aboneliğinizi istediğiniz zaman Android cihazınızda <em>Google Play → Profil → Ödemeler ve abonelikler → Abonelikler</em> yolundan iptal edebilirsiniz. İptal sonrası mevcut dönemin sonuna kadar Pro özelliklerini kullanmaya devam edersiniz.</li>
+    <li><strong>İade</strong> — iade talepleri Google Play'in iade politikası kapsamında değerlendirilir. Doğrudan talep için: <a href="https://support.google.com/googleplay/answer/2479637">Google Play İade Yardımı</a>. Tüketici hakları kapsamındaki taleplerinizi <a href="mailto:aktasevrennn@gmail.com">aktasevrennn@gmail.com</a> adresine de iletebilirsiniz.</li>
+    <li><strong>Hesap silindiğinde</strong> — Snail Trail hesabınızı silmek Google Play aboneliğinizi otomatik olarak iptal etmez. Abonelik iptali için ayrıca yukarıdaki adımları izlemeniz gerekir.</li>
+    <li><strong>Fiyat değişiklikleri</strong> — Pro abonelik ücretinde değişiklik olduğunda Google Play, yenileme öncesinde size bildirim gönderir; onay vermediğiniz sürece yeni fiyatta yenileme yapılmaz.</li>
+  </ul>
+
+  <h2>10. Bu Politikadaki Değişiklikler</h2>
+  <p>Bu politikayı zaman zaman güncelleyebiliriz. Önemli bir değişiklik olduğunda uygulama içinde veya bu sayfada duyurulur. En son güncelleme tarihi en üstte görünür.</p>
+
+  <h2>11. İletişim</h2>
+  <p>Sorularınız veya talepleriniz için: <a href="mailto:aktasevrennn@gmail.com">aktasevrennn@gmail.com</a> (Kediware — Evren Aktaş)</p>
+
+  <footer>
+    © 2026 Snail Trail · Kediware
+  </footer>
+
+</div>
+</body>
+</html>
